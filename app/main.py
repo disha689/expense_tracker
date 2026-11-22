@@ -9,7 +9,7 @@ from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse, Response
 from fastapi.staticfiles import StaticFiles
 
-from app import crud, pwa
+from app import crud, demo, pwa
 from app.security import install_security
 from app.database import get_conn
 from app.schemas import (
@@ -29,6 +29,7 @@ from app.schemas import (
 app = FastAPI(title="Expense Tracker API")
 install_security(app)
 pwa.install_pwa(app)
+demo.install_demo(app)
 
 STATIC_DIR = Path(__file__).parent / "static"
 INDEX = STATIC_DIR / "index.html"
