@@ -224,3 +224,18 @@ def apply_recurring(conn, today=None):
                 )
             created += 1
     return created
+
+
+# ---------- AI scan usage (a daily cap keeps the cost under control) ----------
+def get_scan_uses(conn, day):
+    row = conn.execute("SELECT uses FROM scan_usage WHERE day = ?", (day,)).fetchone()
+    return row[0] if row else 0
+
+
+def add_scan_use(conn, day):
+    with conn:
+        conn.execute(
+            "INSERT INTO scan_usage (day, uses) VALUES (?, 1) "
+            "ON CONFLICT(day) DO UPDATE SET uses = scan_usage.uses + 1",
+            (day,),
+        )

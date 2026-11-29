@@ -7,7 +7,7 @@ from app.auth import load_env
 load_env()  # lets a DATABASE_URL written in the .env file work for every script
 
 DB_PATH = "expenses.db"
-TABLES = ("recurring_log", "recurring", "category_budgets", "budgets", "expenses")
+TABLES = ("scan_usage", "recurring_log", "recurring", "category_budgets", "budgets", "expenses")
 
 SQLITE_SCHEMA = [
     """CREATE TABLE IF NOT EXISTS expenses (
@@ -38,6 +38,7 @@ SQLITE_SCHEMA = [
         month TEXT NOT NULL,
         PRIMARY KEY (recurring_id, month)
     )""",
+    "CREATE TABLE IF NOT EXISTS scan_usage (day TEXT PRIMARY KEY, uses INTEGER NOT NULL)",
 ]
 
 POSTGRES_SCHEMA = [
@@ -69,6 +70,7 @@ POSTGRES_SCHEMA = [
         month TEXT NOT NULL,
         PRIMARY KEY (recurring_id, month)
     )""",
+    "CREATE TABLE IF NOT EXISTS scan_usage (day TEXT PRIMARY KEY, uses INTEGER NOT NULL)",
 ]
 
 _pg_ready = set()  # connection strings whose tables were already checked in this run

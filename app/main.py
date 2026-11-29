@@ -9,7 +9,7 @@ from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse, Response
 from fastapi.staticfiles import StaticFiles
 
-from app import crud, demo, pwa
+from app import crud, demo, pwa, scan
 from app.security import install_security
 from app.database import get_conn
 from app.schemas import (
@@ -55,7 +55,7 @@ def row_to_dict(r):
 
 @app.get("/", include_in_schema=False)
 def home():
-    return HTMLResponse(pwa.add_app_tags(INDEX.read_text(encoding="utf-8")))
+    return HTMLResponse(scan.add_scan_script(pwa.add_app_tags(INDEX.read_text(encoding="utf-8"))))
 
 
 # ---------- Expenses ----------
@@ -264,3 +264,6 @@ async def import_csv(request: Request, conn=Depends(get_db)):
 
     conn.commit()  # everything is saved together, in one go
     return {"imported": imported, "skipped_count": len(skipped), "skipped": skipped[:20]}
+
+
+scan.install_scan(app, get_db)
